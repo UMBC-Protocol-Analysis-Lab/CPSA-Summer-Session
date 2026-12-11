@@ -32,13 +32,7 @@
 (defgoal otway_rees
   (forall ((a b s name) (m na text) (kas kab skey) (z strd))
     (implies
-      (and (p "initiator" z 2)
-           (p "initiator" "a" z a)
-           (p "initiator" "b" z b)
-           (p "initiator" "m" z m)
-           (p "initiator" "na" z na)
-           (p "initiator" "kas" z kas)
-           (p "initiator" "kab" z kab)
+      (and (strand initiator z 2 (a a) (b b) (m m) (na na) (kas kas) (kab kab))
            (uniq m)
            (uniq na)
            (non kas))
@@ -48,23 +42,11 @@
 (defgoal otway_rees
   (forall ((a b s name) (m nb text) (kbs kab skey) (z strd))
     (implies
-      (and (p "responder" z 4)
-           (p "responder" "a" z a)
-           (p "responder" "b" z b)
-           (p "responder" "m" z m)
-           (p "responder" "nb" z nb)
-           (p "responder" "kbs" z kbs)
-           (p "responder" "kab" z kab)
+      (and (strand responder z 4 (a a) (b b) (m m) (nb nb) (kbs kbs) (kab kab))
            (uniq nb)
            (non kbs))
       (exists ((z-0 strd))
-        (and (p "server" z-0 2)
-             (p "server" "a" z-0 a)
-             (p "server" "b" z-0 b)
-             (p "server" "m" z-0 m)
-             (p "server" "nb" z-0 nb)
-             (p "server" "kbs" z-0 kbs)
-             (p "server" "kab" z-0 kab)
+        (and (strand server z-0 2 (a a) (b b) (m m) (nb nb) (kbs kbs) (kab kab))
              (prec z 1 z-0 0)
              (prec z-0 1 z 2))))))
 
@@ -72,11 +54,9 @@
 (defgoal otway_rees
   (forall ((a b s name) (m na nb text) (kas kbs kab skey) (z w strd))
     (implies
-      (and (p "server" z 2)
-           (p "server" "kab" z kab)
+      (and (strand server z 2 (kab kab))
            ___5___
-           (p "" w 2)
-           (p "" "x" w kab))
+           (listener w kab))
       (false))))
 
 ;;; QUESTIONS:

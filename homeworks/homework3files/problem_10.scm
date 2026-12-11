@@ -2,13 +2,16 @@
 
 ;; Goals version of Problem 1 (CPSA 4 defgoal syntax).
 ;; Each goal reads: forall strands/values, (premises => conclusion).
-;;   (p "role" z h)        z is a strand of that role with at least h nodes
-;;   (p "role" "v" z t)    role variable v of strand z is t
-;;   (prec z i w j)        node i of z precedes node j of w
-;;   (non t) / (uniq t)    t never originates / originates at most once
-;;   (p "" w 2), (p "" "x" w t)   w is a listener: adversary learns t
-;;   (false)               no such situation is possible
+;;   (strand role z h (v t) ...)   z is a strand of that role with at least h nodes;
+;;                                  each (v t) says role variable v of z equals t.
+;;                                  Role names are NOT quoted. z is a strand variable.
+;;   (listener w t)         w is a listener strand: the adversary learns t
+;;   (prec z i w j)         node i of z precedes node j of w
+;;   (non t) / (uniq t) / (ugen t)   t never originates / originates once / is generated once
+;;   (false)                no such situation is possible
 ;;   (exists ((v sort)) (and ...))   conclusion with new strands
+;; (This is the abbreviated syntax from Section 7.5 of the CPSA 4 manual; it means
+;;  the same as the longer (p ...) predicates.)
 ;; Fill in each ___k___ below. The file will not run until all blanks are filled.
 ;;   ___1___ : assumption: the key that decrypts message 1 is never originated
 ;;   ___2___ : assumption: n1 is freshly chosen
@@ -32,10 +35,7 @@
 (defgoal prob_one
   (forall ((p1 p2 name) (n1 text) (z w strd))
     (implies
-      (and (p "party1" z 3)
-           (p "party1" "p1" z p1)
-           (p "party1" "p2" z p2)
-           (p "party1" "n1" z n1)
+      (and (strand party1 z 3 (p1 p1) (p2 p2) (n1 n1))
            ___1___
            ___2___
            ___3___)
@@ -45,10 +45,7 @@
 (defgoal prob_one
   (forall ((p1 p2 name) (n1 text) (z strd))
     (implies
-      (and (p "party1" z 3)
-           (p "party1" "p1" z p1)
-           (p "party1" "p2" z p2)
-           (p "party1" "n1" z n1)
+      (and (strand party1 z 3 (p1 p1) (p2 p2) (n1 n1))
            (non (privk p1))
            (non (privk p2)))
       ___4___)))
@@ -58,13 +55,9 @@
 (defgoal prob_one
   (forall ((p1 p2 name) (n2 text) (z w strd))
     (implies
-      (and (p "party2" z 2)
-           (p "party2" "p1" z p1)
-           (p "party2" "p2" z p2)
-           (p "party2" "n2" z n2)
+      (and (strand party2 z 2 (p1 p1) (p2 p2) (n2 n2))
            ___5___
-           (p "" w 2)
-           (p "" "x" w n2))
+           (listener w n2))
       (false))))
 
 ;;; QUESTIONS (answer after running CPSA):

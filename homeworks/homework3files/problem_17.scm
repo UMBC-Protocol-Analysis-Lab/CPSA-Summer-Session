@@ -30,18 +30,10 @@
 (defgoal wide_mouthed_frog
   (forall ((a b s name) (ts text) (kbs kab skey) (z strd))
     (implies
-      (and (p "responder" z 1)
-           (p "responder" "a" z a)
-           (p "responder" "ts" z ts)
-           (p "responder" "kbs" z kbs)
-           (p "responder" "kab" z kab)
+      (and (strand responder z 1 (a a) (ts ts) (kbs kbs) (kab kab))
            (non kbs))
       (or (exists ((z-0 strd))
-            (and (p "server" z-0 2)
-                 (p "server" "ts" z-0 ts)
-                 (p "server" "a" z-0 a)
-                 (p "server" "kab" z-0 kab)
-                 (p "server" "kbs" z-0 kbs)
+            (and (strand server z-0 2 (ts ts) (a a) (kab kab) (kbs kbs))
                  (prec z-0 1 z 0)))
           ___4___))))
 
@@ -49,20 +41,12 @@
 (defgoal wide_mouthed_frog
   (forall ((a b s name) (ta ts text) (kas kbs kab skey) (z strd))
     (implies
-      (and (p "server" z 2)
-           (p "server" "b" z b)
-           (p "server" "ta" z ta)
-           (p "server" "kas" z kas)
-           (p "server" "kab" z kab)
+      (and (strand server z 2 (b b) (ta ta) (kas kas) (kab kab))
            (uniq ts)
            (non kas)
            (non kbs))
       (or (exists ((z-0 strd))
-            (and (p "initiator" z-0 1)
-                 (p "initiator" "ta" z-0 ta)
-                 (p "initiator" "b" z-0 b)
-                 (p "initiator" "kas" z-0 kas)
-                 (p "initiator" "kab" z-0 kab)
+            (and (strand initiator z-0 1 (ta ta) (b b) (kas kas) (kab kab))
                  (prec z-0 0 z 0)))
           ___5___))))
 

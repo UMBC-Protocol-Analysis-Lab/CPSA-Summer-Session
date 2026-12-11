@@ -24,10 +24,7 @@
 (defgoal prob_two
   (forall ((p1 p2 name) (n1 text) (z w strd))
     (implies
-      (and (p "party1" z 3)
-           (p "party1" "p1" z p1)
-           (p "party1" "p2" z p2)
-           (p "party1" "n1" z n1)
+      (and (strand party1 z 3 (p1 p1) (p2 p2) (n1 n1))
            (uniq n1)
            ___1___
            ___2___)

@@ -35,33 +35,24 @@
 (defgoal woo_lam_pi
   (forall ((a b name) (nb text) (kas skey) (z strd))
     (implies
-      (and (p "initiator" z 3)
-           (p "initiator" "nb" z nb)
-           (p "initiator" "kas" z kas)
+      (and (strand initiator z 3 (nb nb) (kas kas))
            (non kas))
       (exists ((z-0 strd))
-        (and (p "responder" z-0 2)
-             (p "responder" "nb" z-0 nb)
+        (and (strand responder z-0 2 (nb nb))
              (prec z-0 1 z 1))))))
 
 ;;; GOAL B: does B authenticate A? (Responder point of view, all 5 nodes.)
 (defgoal woo_lam_pi
   (forall ((a b s name) (nb text) (kas kbs skey) (z strd))
     (implies
-      (and (p "responder" z 5)
-           (p "responder" "a" z a)
-           (p "responder" "nb" z nb)
-           (p "responder" "kas" z kas)
-           (p "responder" "kbs" z kbs)
+      (and (strand responder z 5 (a a) (nb nb) (kas kas) (kbs kbs))
            ___6___)
       (exists ((z-0 strd))
-        (and (p "initiator" z-0 3)
-             (p "initiator" "nb" z-0 nb)
-             (p "initiator" "kas" z-0 kas)
+        (and (strand initiator z-0 3 (nb nb) (kas kas))
              (prec z 1 z-0 1)
              (prec z-0 2 z 2))))))
 
 ;;; QUESTIONS:
 ;;; 1. Goal A: read CPSA's shape. What did the adversary do with node 1?
-;;; 2. Add (p "initiator" "a" z-0 a) to Goal B's conclusion. Is it satisfied?
+;;; 2. Add (strand initiator z-0 3 (a a)) to Goal B's conclusion. Is it satisfied?
 ;;;    What would tie the initiator's a to the key kas in a real implementation?

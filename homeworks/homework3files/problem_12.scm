@@ -26,11 +26,7 @@
 (defgoal prob_three
   (forall ((a b name) (n1 n2 text) (z strd))
     (implies
-      (and (p "init" z 3)
-           (p "init" "a" z a)
-           (p "init" "b" z b)
-           (p "init" "n1" z n1)
-           (p "init" "n2" z n2)
+      (and (strand init z 3 (a a) (b b) (n1 n1) (n2 n2))
            ___1___)
       ___2___)))
 
@@ -44,11 +40,7 @@
            (non (privk b))
            (uniq n2))
       (exists ((z-0 strd))
-        (and (p "init" z-0 3)
-             (p "init" "a" z-0 a)
-             (p "init" "b" z-0 b)
-             (p "init" "n1" z-0 n1)
-             (p "init" "n2" z-0 n2)
+        (and (strand init z-0 3 (a a) (b b) (n1 n1) (n2 n2))
              (prec z-0 0 z 0)
              (prec z 1 z-0 1)
              (prec z-0 2 z 2))))))
@@ -57,10 +49,7 @@
 (defgoal prob_three
   (forall ((a b name) (n1 n2 text) (z w strd))
     (implies
-      (and (p "resp" z 3)
-           (p "resp" "a" z a)
-           (p "resp" "b" z b)
-           (p "resp" "n2" z n2)
+      (and (strand resp z 3 (a a) (b b) (n2 n2))
            (non (privk a))
            (non (privk b))
            (uniq n2)

@@ -32,22 +32,12 @@
 (defgoal yahalom
   (forall ((a b s name) (na nb text) (kas kbs kab skey) (z strd))
     (implies
-      (and (p "initiator" z 3)
-           (p "initiator" "b" z b)
-           (p "initiator" "na" z na)
-           (p "initiator" "nb" z nb)
-           (p "initiator" "kas" z kas)
-           (p "initiator" "kab" z kab)
+      (and (strand initiator z 3 (b b) (na na) (nb nb) (kas kas) (kab kab))
            (uniq na)
            (non kas)
            (non kbs))
       (exists ((z-0 strd))
-        (and (p "server" z-0 2)
-             (p "server" "b" z-0 b)
-             (p "server" "na" z-0 na)
-             (p "server" "nb" z-0 nb)
-             (p "server" "kas" z-0 kas)
-             (p "server" "kab" z-0 kab)
+        (and (strand server z-0 2 (b b) (na na) (nb nb) (kas kas) (kab kab))
              (prec z 0 z-0 0)
              (prec z-0 1 z 1))))))
 
@@ -55,11 +45,7 @@
 (defgoal yahalom
   (forall ((a b s name) (na nb text) (kbs kab skey) (z strd))
     (implies
-      (and (p "responder" z 3)
-           (p "responder" "a" z a)
-           (p "responder" "nb" z nb)
-           (p "responder" "kbs" z kbs)
-           (p "responder" "kab" z kab)
+      (and (strand responder z 3 (a a) (nb nb) (kbs kbs) (kab kab))
            (uniq nb)
            (non kbs))
       ___4___)))
@@ -68,22 +54,14 @@
 (defgoal yahalom
   (forall ((a b s name) (na nb text) (kas kbs kab skey) (z strd))
     (implies
-      (and (p "server" z 2)
-           (p "server" "a" z a)
-           (p "server" "na" z na)
-           (p "server" "nb" z nb)
-           (p "server" "kbs" z kbs)
+      (and (strand server z 2 (a a) (na na) (nb nb) (kbs kbs))
            ___5___)
       (exists ((z-0 strd))
-        (and (p "responder" z-0 2)
-             (p "responder" "a" z-0 a)
-             (p "responder" "na" z-0 na)
-             (p "responder" "nb" z-0 nb)
-             (p "responder" "kbs" z-0 kbs)
+        (and (strand responder z-0 2 (a a) (na na) (nb nb) (kbs kbs))
              (prec z-0 1 z 0))))))
 
 ;;; QUESTIONS:
-;;; 1. In Goal B, try adding (p "server" "nb" z-0 nb) to the conclusion.
+;;; 1. In Goal B, try adding (strand server z-0 2 (nb nb)) to the conclusion.
 ;;;    Is it still satisfied? Which message links the ticket to nb?
 ;;; 2. Which two roles' messages could in principle contain the same ciphertext
 ;;;    shape as {a, na, nb}_kbs? Why can't Goal C's conclusion be confused?

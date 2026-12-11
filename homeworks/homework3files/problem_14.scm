@@ -38,11 +38,7 @@
 (defgoal prob5
   (forall ((a b name) (n1 n2 text) (z strd))
     (implies
-      (and (p "init" z 2)
-           (p "init" "a" z a)
-           (p "init" "b" z b)
-           (p "init" "n1" z n1)
-           (p "init" "n2" z n2)
+      (and (strand init z 2 (a a) (b b) (n1 n1) (n2 n2))
            (non (privk b)))
       ___3___)))
 
