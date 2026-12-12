@@ -1,4 +1,4 @@
-# Homework 4
+# Activity 4
 ## Instructions
 Now that you've learned some CPSA, let's put your skills to the test.
 Take your meeting protocol from Homework 1 and try to model it using CPSA.

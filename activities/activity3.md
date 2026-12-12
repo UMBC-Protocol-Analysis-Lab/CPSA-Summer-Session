@@ -1,4 +1,4 @@
-# Homework 3
+# Activity 3
 
 ## Instructions
 In each shapes file from your previous fill-in-the-blank activity, identify if the protocol is compromised, and what action(s) the adversary has taken to create the attack.
