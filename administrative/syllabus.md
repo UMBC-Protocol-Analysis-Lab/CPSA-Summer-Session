@@ -39,6 +39,17 @@ Students will accomplish the learning objectives by:
 
 # Instructors
 
+### Enis Golaszewski
+**BIO**:
+Enis Golaszewski is an assistant teaching professor at UMBC.
+He graduated with his PhD in Computer Science from UMBC in 2024.
+He has been the Principal Investigator of the UMBC Protocol Analysis Lab (PAL) for approximately 8 years, and pioneered the protocol analysis workshops for students.
+
+
+**Contact**: \
+Email: golaszewski at umbc dot edu
+
+
 ### Michael Barthel
 **BIO**:
 Michael Barthel is a current undergraduate student from UMBC pursuing a dual degree in Computer Science and Accounting.
@@ -68,13 +79,11 @@ Discord: saikmat \
 Email: smatuku1 at umbc dot edu
 
 ### Jeremy Romano
-**BIO**:
-Jeremy Romano has graduated from UMBC with a degree in Computer Science.
-He has been a member of the Protocol Analysis Lab for approximately three years, and has previously led CPSA training sessions during the semester.
-He mainly works on secure system administration.
 
-**Contact**: \
-Discord: zasderjjrr123 \
+**BIO**: Jeremy Romano has graduated from UMBC with a degree in Computer Science. He has been a member of the Protocol Analysis Lab for approximately three years, and has previously led CPSA training sessions during the semester. He mainly works on secure system administration.
+
+**Contact**:   
+Discord: zasderjjrr123 
 Email: jeremyr1 at umbc dot edu
 
 # Workshop expectations
@@ -130,7 +139,7 @@ The workshop series will have synchronous meetings twice a week for 4 weeks, a t
 - Fixing attacks in CPSA
 - Model example program in CPSA
 - Maybe something other than PAKE-0? (PAKE unless good alternative)
-- [Homework 3](../homeworks/homework3.md): Model several â€œknown-badâ€ protocols that we design, and use CPSA to identify the flaw(s)
+- [Homework 3](../homeworks/homework3.md): Model several ''known-bad'' protocols that we design, and use CPSA to identify the flaw(s)
 
 ### Session 2
 

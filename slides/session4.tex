@@ -7,6 +7,7 @@
 \usepackage{url}
 \usepackage{bm}
 \usepackage{tikz}
+\usepackage{enumitem}
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{shapes.symbols}
 
@@ -37,7 +38,7 @@
 \xdefinecolor{purple}{cmyk}{0.75,0.75, 0, 0}
 \colorlet{newred}{red!60!black}
 
-\title{Session 4: PAKE-0, Assumptions, and Channels}
+\title{Session 4: PAKE-0, Assumptions, and Macros}
 \author{Slides prepared by UMBC Protocol Analysis Lab}
 \date{Last edited \today}
 \begin{frame}
@@ -110,19 +111,45 @@
 \begin{frame}\frametitle{PAKE-0 textbook diagram}
 \begin{figure}
 \includegraphics[width=\linewidth]{slide-images/pake-book}
-\caption{Boneh, Dan, and Victor Shoup. "A graduate course in applied cryptography." Draft 0.5 (2020).}
+\caption{Boneh, Dan, and Victor Shoup. ``A graduate course in applied cryptography.'' Draft 0.5 (2020).}
 \end{figure}
 \end{frame}
 
-\begin{frame}\frametitle{Assumptions in CPSA}
+\begin{frame}\frametitle{Assumptions in CPSA (1)}
 Data origination assumptions:
 \begin{itemize}
 \item \textbf{uniq-orig} (e.g., nonce)
+\end{itemize}
+\begin{definition}[unique origination]
+A value \emph{uniquely originates} in a bundle if it originates on exactly one strand. 
+Note that if the unique origination point of a value is on a regular strand, then it cannot be produced in a ``create'' instance because that would constitute a second point of origination.
+\end{definition}
+\end{frame}
+
+\begin{frame}\frametitle{Assumptions in CPSA (2)}
+\begin{itemize}
 \item \textbf{non-orig} (e.g., private key)
+\end{itemize}
+\begin{definition}[non-origination]
+A value is \emph{non-originating} in a bundle if it does not originate on any strands. 
+A simple lemma can show that a value is non-originating only if it is not carried in any message in the bundle.
+\end{definition}
+\end{frame}
+
+\begin{frame}\frametitle{Assumptions in CPSA (3)}
+\begin{itemize}
 \item \textbf{pen-non-orig} (e.g., pre-shared password)
 \end{itemize}
-\pause
-Now let's model it ourselves!
+\begin{definition}[penetrator non-originating]
+A value is \emph{penetrator non-originating} in a bundle of a protocol if it does not originate on any penetrator strands. 
+Clearly, such a value cannot be produced in a ``create''
+instance.
+\end{definition}
+\end{frame}
+
+\begin{frame}\frametitle{In-Class Activity: Model PAKE-0 in Small Groups}
+Now that you've seen the model, we will break you into groups with a TA assigned to each group to help and check your work. You will model this protocol using our new knowledge assumptions.
+instance.
 \end{frame}
 
 \begin{frame}\frametitle{Homework}
@@ -131,12 +158,17 @@ Now let's model it ourselves!
 {\Huge Model more in CPSA}
 \end{center}
 \pause
-Now that you've seen PAKE modeled, can you model some more challenging protocol?
+Now that you've seen PAKE modeled, can you model a more challenging protocol?
 
-You will model a CTF exercise.
+Model your meeting protocol from Homework 1!
 \end{frame}
 
 \begin{frame}\frametitle{Survey}
-Fill in details about the survey here!
+Due at 6:00pm on Tuesday the 28th
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{qr-codes/Survey4QRCode.png}
+    \label{fig:placeholder}
+\end{figure}
 \end{frame}
 \end{document}

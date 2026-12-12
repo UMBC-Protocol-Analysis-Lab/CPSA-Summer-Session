@@ -88,36 +88,7 @@
 
 \begin{frame}\frametitle{CPSA adversarial strand actions}
 
-\begin{columns}
-\column{0.6\textwidth}
-\begin{enumerate}
-\item[M.] Text Message: \( \langle +t \rangle \) where \(t \in T\)
-
-\item[T.] Tee: \( \langle -g, +g, +g \rangle \) where \(g \in G\)
-
-\item[C.] Concatenation: \( \langle -g, -h, +gh \rangle \) where \(g,h, gh \in G\)
-
-\item[S.] Separation into components: \( \langle -gh, +g, +h \rangle \)
-
-\item[K.] Key: \( \langle +K \rangle \) where \(K \in \mathbf{K_p}\)
-
-\item[E.] Encryption \( \langle -K, -h, +\{h\}_K \rangle \)
-
-\item[D.] Decryption \( \langle -K^{-1}, -\{h\}_K, +h \rangle \)
-\end{enumerate}
-
-\column{0.4\textwidth}
-
-\begin{enumerate}
-\item \(\langle +m \rangle\) emit a message from the network.
-
-\item \(\langle -m \rangle\) extract a message from the network.
-
-\item \(\langle +m \rangle\) concatenate two messages.
-
-\item \(\langle +m \rangle\) encrypt a message \(m\) under key \(K\).
-\end{enumerate}
-\end{columns}
+\input{slide-templates/adversarial-actions}
 \end{frame}
 
 \begin{frame}\frametitle{An adversarial model of the network}
@@ -143,7 +114,6 @@
 \node at (5,0) {\textbf{Goal:} Mutually \emph{authenticate} (verify identities) over an insecure network.};
 
 \end{tikzpicture}
-
 \end{frame}
 
 \begin{frame}\frametitle{Needham Schroeder}
@@ -183,29 +153,64 @@
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}\frametitle{Needham Schroeder}
+\begin{frame}\frametitle{How can we spot attacks?}
+\pause
+\begin{itemize}
+\item \emph{SECURITY GOALS}
+\pause
+\item Dotted lines
+\pause
+\item Listener Strands
+\pause
+\item Missing/extra strands
+\item[]
+\pause
+\item What do we notice in the NS shapes from last time?
+\end{itemize}
+\end{frame}
+
+\begin{frame}\frametitle{NS shapes from last time}
+\begin{columns}
+\column{0.4\textwidth}
+\begin{figure}
+\includegraphics[height=0.7\textheight]{slide-images/ns-alice}
+\caption{NS from Alice's perspective}
+\end{figure}
+
+\column{0.4\textwidth}
+\begin{figure}
+\includegraphics[height=0.7\textheight]{slide-images/ns-bob}
+\caption{NS from Bob's perspective}
+\end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}\frametitle{Needham Schroeder Attack}
+\pause
 \begin{tikzpicture}
     \node at (0,8) {Alice};
-    \node at (10,8) {Charlie};
-    \node at (5,8) {Bob};
-    \node[shape=circle,draw=blue, fill=blue] at (1,0) {};
-    \node at (2.25,0) {= Reception};
-    \node[shape=circle,draw=black, fill=black] at (4,0) {};
-    \node at (5.5,0) {= Transmission};
+    \node at (5,8) {Bob-0};
+    \node at (10,8) {Bob};
+    \node[shape=circle,draw=blue, fill=blue] at (0,0) {};
+    \node at (1.25,0) {= Reception};
+    \node[shape=circle,draw=black, fill=black] at (3,0) {};
+    \node at (4.5,0) {= Transmission};
+    \node[shape=circle, draw=black, fill=purple] at (6.25,0) {};
+    \node at (8.5,0) {= Forward (nonstandard)};
 
     \node[shape=circle,draw=black, fill=black] (1) at (0,7) {};
     \node[shape=circle,draw=blue, fill=blue] (2) at (10,7) {};
-    \node[shape=circle,draw=blue, fill=blue] (1m) at (5,7) {};
+    \node[shape=circle,draw=black, fill=purple] (1m) at (5,7) {};
     
     \path [saiarrow](1) edge (1m);
     \path [saiarrow](1m) edge (2);
     
-    \node at (2.5,7.25) {\(enc(N_a, Alice, pubk_{Bob})\)};
-    \node at (7.5,7.25) {\(enc(N_a, Alice, \isred{pubk_{Charlie}})\)};
+    \node at (2.5,7.25) {\(enc(N_a, Alice, pubk_{Bob-0})\)};
+    \node at (7.5,7.25) {\(enc(N_a, Alice, \isred{pubk_{Bob}})\)};
     
     \node[shape=circle,draw=black, fill=black] (3) at (10,5.5) {};
     \node[shape=circle,draw=blue, fill=blue] (4) at (0,5.5) {};
-    \node[shape=circle,draw=black, fill=black] (3m) at (5,5.5) {};
+    \node[shape=circle,draw=black, fill=purple] (3m) at (5,5.5) {};
     
     \path [-,thick](3) edge (2);
     \path [saiarrow](3) edge (3m);
@@ -218,7 +223,7 @@
 
     \node[shape=circle,draw=blue, fill=black] (5) at (0,4) {};
     \node[shape=circle,draw=blue, fill=blue] (6) at (10,4) {};
-    \node[shape=circle,draw=blue, fill=black] (5m) at (5,4) {};
+    \node[shape=circle,draw=black, fill=purple] (5m) at (5,4) {};
     
     \path [-,thick](6) edge (3);
     \path [saiarrow](5) edge (5m);
@@ -226,8 +231,8 @@
     \path [-,thick](5) edge (4);
     \path [-,thick](3m) edge (5m);
     
-    \node at (2.5,4.2) {\(enc(N_b,pubk_{Bob})\)};
-    \node at (7.5,4.2) {\(enc(N_b,\isred{pubk_{Charlie}})\)};
+    \node at (2.5,4.2) {\(enc(N_b,pubk_{Bob-0})\)};
+    \node at (7.5,4.2) {\(enc(N_b,\isred{pubk_{Bob}})\)};
 
     \node at (5,2) {Remember: The Dolev-Yao Adversary can be a };
     \node at (5,1.65) {legitimate party on the network};
@@ -244,6 +249,9 @@
 \item defmacro
 \pause
 \item defprotocol
+\begin{itemize}
+    \item defrole
+\end{itemize}
 \pause
 \item defskeleton
 \item defstrand
@@ -265,19 +273,6 @@
 \end{itemize}
 \end{frame}
 
-\begin{frame}\frametitle{How can we spot attacks?}
-\pause
-\begin{itemize}
-\item \emph{SECURITY GOALS}
-\pause
-\item Red circles
-\pause
-\item Dotted lines
-\pause
-\item Listener Strands
-\end{itemize}
-\end{frame}
-
 \begin{frame}\frametitle{Homework}
 \pause
 \begin{center}
@@ -286,13 +281,18 @@
 \pause
 Looking at shapes to find attacks takes some practice, so let us do some practice!
 
-Three of the protocols are already done, you just have to run \texttt{make} so CPSA can make shapes, and then analyze them.
+Two of the protocols are already done, you just have to run \texttt{make} so CPSA can make shapes, and then analyze them.
 
-Two of the protocols need to be filled in, you will have to add part of a role, fill in a skeleton, or something else (documented in the comments and README), and then run CPSA to analyze the shapes.
+Two of the protocols need to be filled in, you will have to add part of a role, fill in a skeleton, or something else (documented in the comments), and then run CPSA to analyze the shapes.
 \end{frame}
 
 \begin{frame}\frametitle{Survey}
-Fill in details about the survey here!
+Due at 6:00pm on Thursday the 23rd
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{qr-codes/Survey3QRCode.png}
+    \label{fig:placeholder}
+\end{figure}
 \end{frame}
 
 \end{document}
