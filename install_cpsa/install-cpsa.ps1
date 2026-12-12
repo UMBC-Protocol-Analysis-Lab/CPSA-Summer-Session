@@ -1,6 +1,6 @@
 # Installs Chocolatey (if needed), GHC, cabal, and CPSA 4 on Windows.
 # Run from an elevated (Administrator) PowerShell:
-#   Set-ExecutionPolicy Bypass -Scope Process -Force; .\install-cpsa.ps1
+Set-ExecutionPolicy Bypass -Scope Process -Force; .\install-cpsa.ps1
 $ErrorActionPreference = 'Stop'
 
 function Write-Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
