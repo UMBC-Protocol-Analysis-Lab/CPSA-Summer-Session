@@ -102,12 +102,3 @@ else
   echo "cpsa4 is not on PATH yet. Open a new terminal, or run:"
   echo "  export PATH=\"\$HOME/.cabal/bin:\$HOME/.local/bin:\$PATH\""
 fi
-
-cat <<'EOF'
-
-Done. Typical CPSA4 workflow:
-  cpsa4 protocol.scm -o protocol.txt
-  cpsagraph protocol.txt -o protocol.xhtml     # (cpsa4graph in some versions)
-
-If commands are not found, open a new terminal so your PATH updates apply.
-EOF
