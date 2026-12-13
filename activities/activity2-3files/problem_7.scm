@@ -1,51 +1,46 @@
-(herald "Problem 7")
-
-;; Fill in the missing message components and skeleton assumptions.
-;; A and S share kas; B and S share kbs; S generates kab.
+(herald "prob7"
+    (comment "Commitment Scheme"))
 
 (defprotocol prob7 basic
-  (defrole initiator
-    (vars (a b s name) (na nb text) (kas kbs kab skey))
+  (defrole bidder
+    (vars (a b name) (n data) (quote outcome text))
     (trace
-      (send a na)
-      ;; TODO 1: Receive the server's two encrypted components:
-      ;;         one addressed to A and one ticket addressed to B.
-      ;;         The first component must bind B, kab, na, and nb.
-      ;;         The second must bind A and kab.
-      (send (enc a kab kbs) (enc nb kab))))
-  (defrole responder
-    (vars (a b s name) (na nb text) (kbs kab skey))
+     (send (enc "bid" (hash a b n quote) (privk "sig" a)))
+     ;; TODO Fill in this message
+     ;; TODO FIll in this other message
+     (recv (enc "result" a b n quote outcome (privk "sig" b)))))
+
+  (defrole bid-trash
+    (vars (a b name) (n data) (outcome trash text))
     (trace
-      (recv a na)
-      (send b (enc a na nb kbs))
-      ;; TODO 2: Receive the ticket for B and the proof protected by kab.
-      ))
-  (defrole server
-    (vars (a b s name) (na nb text) (kas kbs kab skey))
+     (send (enc "bid" (hash n trash) (privk "sig" a)))
+     (recv (enc "receipt" (hash n trash) (privk "sig" b)))))
+
+  (defrole auctioneer
+    (vars (a b name) (n data) (quote outcome text) (sealed mesg))
     (trace
-      (recv b (enc a na nb kbs))
-      ;; TODO 3: Send A the encrypted record containing B, kab, na, nb,
-      ;;         and also send B its ticket containing A and kab.
-      )))
+     (recv (enc "bid" sealed (privk "sig" a)))
+     (send (enc "receipt" sealed (privk "sig" b)))
+     (recv (cat n quote))
+     (cheq sealed (hash a b n quote))
+     (send (enc "result" a b n quote outcome (privk "sig" b))))))
 
-;; A's point of view
 (defskeleton prob7
-  (vars (a b s name) (na text) (kas kbs kab skey))
-  (defstrand initiator 3 (a a) (b b) (s s) (na na)
-             (kas kas) (kbs kbs) (kab kab))
-  (uniq-orig na)
-  (non-orig kas kbs))
+  (vars (a b name) (n data) (quote outcome text) (sealed mesg))
+  (defstrand auctioneer 4 (a a))	; full height:  cheq doesn't
+					; count separately
+  ;; TODO Assumptions on private key?
+  )
 
-;; B's point of view
 (defskeleton prob7
-  (vars (a b s name) (na nb text) (kbs kab skey))
-  (defstrand responder 3 (a a) (b b) (s s) (na na) (nb nb) (kbs kbs))
-  (uniq-orig nb)
-  (non-orig kbs))
+  (vars (a b name) (n data) (quote outcome text) (sealed mesg))
+  (defstrand auctioneer 2 (a a))	; through the receipt send; before cheq
+  (non-orig (privk "sig" a)))
 
-;; S's point of view
 (defskeleton prob7
-  (vars ;; TODO 4: Define the variables required for the below defstrand)
-  (defstrand server 2 (a a) (b b) (s s) (na na) (nb nb) (kas kas) (kbs kbs) (kab kab))
-  ;; TODO 4: State that kab originates uniquely at S.
-  (non-orig kas kbs))
+  (vars (n data) (quote outcome text) (a b name))
+  (defstrand auctioneer 4 (sealed (hash a b n quote)) (n n)
+    (quote quote) (outcome outcome) (a a) (b b))
+  (defstrand bidder 1 (n n) (quote quote) (a a) (b b))
+  ;; TODO: Any other assumptions?
+  (non-orig (privk "sig" a)))

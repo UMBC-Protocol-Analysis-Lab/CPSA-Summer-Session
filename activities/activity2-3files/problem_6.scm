@@ -1,46 +1,43 @@
-(herald "Problem 6")
-
-;; Fill in the missing protocol steps and skeleton details.
-;; Long-term keys: kas is shared by A and S; kbs is shared by B and S.
+(herald "prob6"
+  (comment "There is a flaw in this protocol by design"))
 
 (defprotocol prob6 basic
-  (defrole initiator
-    (vars (a b s name) (m na text) (kas kab skey))
+  (defrole init
+    (vars ;; TODO Fill in the variables required)
     (trace
-      (send m a b (enc na m a b kas))
-      ;; TODO 1: Receive the server's response containing M and the ticket encrypted for A.
-      ))
-  (defrole responder
-    (vars (a b s name) (m na nb text) (kas kbs kab skey))
+     (send (enc (enc s (invk a)) b))
+     (recv (enc d s)))
+    (uniq-orig s))
+  (defrole resp
+    (vars (a b akey) (s skey) (d data))
     (trace
-      (recv m a b (enc na m a b kas))
-      ;; TODO 2: Forward both encrypted nonce records to the server, together with M, A, and B.
-      (recv m (enc na kab kas) (enc nb kab kbs))
-      (send m (enc na kab kas))))
-  (defrole server
-    (vars (a b s name) (m na nb text) (kas kbs kab skey))
-    (trace
-      (recv m a b (enc na m a b kas) (enc nb m a b kbs))
-      ;; TODO 3: Reply with M and the two nonce/session-key records.
-      )))
+     (recv (enc (enc s (invk a)) b))
+     ;; TODO: Fill in the message
+    )
+    (uniq-orig d)))
 
-;; Initiator point of view
 (defskeleton prob6
-  (vars (a b s name) (m na text) (kas kab skey))
-  (defstrand initiator 2 (a a) (b b) (s s) (m m) (na na) (kas kas))
-  (uniq-orig m na)
-  (non-orig kas))
+  (vars (a b akey) (s skey) (d data))
+  (defstrand init 2 (a a) (b b) (s s) (d d))
+  (non-orig (invk b))
+  (comment "Analyze from the initiator's perspective"))
 
-;; Responder point of view
 (defskeleton prob6
-  (vars (a b s name) (m na nb text) (kas kbs kab skey))
-  (defstrand responder 4 (a a) (b b) (s s) (m m) (na na) (nb nb) (kas kas) (kbs kbs))
-  (uniq-orig nb)
-  (non-orig kbs))
+  (vars (a b akey) (s skey) (d data))
+  (defstrand resp 2 (a a) (b b) (s s) (d d))
+  (non-orig (invk a) (invk b))
+  (comment "Analyze from the responder's perspective"))
 
-;; Server point of view
 (defskeleton prob6
-  (vars (a b s name) (m na nb text) (kas kbs kab skey))
-  (defstrand server 2 (a a) (b b) ;; TODO 4: add additional bound terms as needed (nb nb) (kas kas) (kbs kbs) (kab kab))
-  (uniq-orig kab)
-  (non-orig kas kbs))
+  (vars (a b akey) (s skey) (d data))
+  (defstrand init 2 (a a) (b b) (s s) (d d))
+  (deflistener d)
+  (non-orig (invk b))
+  (comment "From the initiator's perspective, is the secret leaked?"))
+
+(defskeleton prob6
+  (vars (a b akey) (s skey) (d data))
+  (defstrand resp 2 (a a) (b b) (s s) (d d))
+  ;; TODO: Add a listener for the data
+  (non-orig (invk a) (invk b))
+  (comment "From the responders's perspective, is the secret leaked?"))

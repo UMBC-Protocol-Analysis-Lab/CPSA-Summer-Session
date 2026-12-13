@@ -1,44 +1,78 @@
-(herald "Problem 9")
+(herald "Yahalom Protocol Without Forwarding" (bound 15))
 
-;; One-way authentication using long-term symmetric keys and a server.
-;; A shares kas with S; B shares kbs with S.
+(defprotocol yahalom basic
+  (defrole init
+    (vars (a b c name) (n-a n-b text) (k skey) (ch3 chan))
+    (trace (send (cat a n-a))
+	   (recv ch3 (cat a b k n-a n-b))
+	   (send (enc n-b k)))
+    (auth ch3))
+  (defrole resp
+    (vars (b a c name) (n-a n-b text) (k skey) (ch1 ch2 chan))
+    (trace (recv (cat a n-a))
+	   (send ch1 (cat a b n-a n-b))
+	   (recv ch2 (cat a b k))
+	   (recv (enc n-b k)))
+    (auth ch2))
+  (defrole serv
+    (vars (c a b name) (n-a n-b text) (k skey) (ch1 ch2 ch3 chan))
+    (trace (recv ch1 (cat a b n-a n-b))
+	   (send ch3 (cat a b k n-a n-b))
+	   (send ch2 (cat a b k)))
+    (conf ch3 ch2)
+    (uniq-orig k)))
 
-(defprotocol prob9 basic
-  (defrole initiator
-    (vars (a b name) (nb text) (kas skey))
-    (trace
-      (send a)
-      (recv nb)
-      ;; TODO 1: Return B's nonce encrypted under kas.
-      ))
-  (defrole responder
-    (vars (a b s name) (nb text) (kas kbs skey))
-    (trace
-      (recv a)
-      (send nb)
-      (recv (enc nb kas))
-      ;; TODO 2: Send S the identity A and A's encrypted response,
-      ;;         all protected by kbs.
-      ;; TODO 3: Receive the server's confirmation of nb.
-      ))
-  (defrole server
-    (vars (a b s name) (nb text) (kas kbs skey))
-    (trace
-      ;; TODO 4: Receive B's request containing A and A's response
-      ;;         encrypted under kas, protected by kbs.
-      ;; TODO 5: Return the nonce encrypted under kbs.
-      )))
+;;; How much do we know assuming that the resp had a run, which
+;;; because of the role declaration is necessarily using an
+;;; authenticated channel ch2?  We also assume the responder's nonce
+;;; is freshly chosen.
 
-;; A's point of view
-(defskeleton prob9
-  (vars (a b s name) (na nb text) (kas kbs skey))
-  ;; TODO 6: Define initiator strand with appropriate binding of terms
-  ;;            Note that not all given variable terms may be used
-  (non-orig kas))
+(defskeleton yahalom
+  (vars (a b c name) (n-b text) (ch1 ch2 chan))
+  (defstrand resp 4 (n-b n-b))
+  ;; TODO: Assumptions on nonces? )
 
-;; B's point of view
-(defskeleton prob9
-  (vars ; TODO 7: Define the variables required for binding
-  ; TODO 8: Define responder strand with appropriate binding of terms
-  (uniq-orig nb)
-  (non-orig kas kbs))
+(defskeleton yahalom
+  (vars (a b c name) (k skey) (n-b text) (ch1 ch2 chan))
+  (defstrand resp 4 (k k) (n-b n-b))
+  (deflistener k)
+  (uniq-orig n-b))
+
+;;; Let's turn now to the initiator's point of view:
+
+(defskeleton yahalom
+  (vars (a b c name) (n-a text) (k skey) (ch3 chan))
+ ;; TODO Can you fill in the entire skeleton? Strand and assumptions
+ )
+
+(defskeleton yahalom
+  (vars (a b c name) (n-a text) (k skey) (ch3 chan))
+  (defstrand init 3 (k k))
+  (deflistener k))
+
+(defskeleton yahalom
+  (vars (a b c name) (n-a text) (k skey) (ch3 chan))
+  (defstrand init 3 (k k) (n-a n-a))
+  (defstrand resp 3 (k k))
+  (uniq-orig n-a))
+
+(defskeleton yahalom
+  (vars (a b c name) (n-a text) (k skey) (ch3 chan))
+  (defstrand init 3 (k k) (n-a n-a))
+  ;; TODO: Include the resp strand in the skeleton too!
+  (uniq-orig n-a))
+
+;;; Finally, the server knows only that the responder has requested a
+;;; session key.
+
+(defskeleton yahalom
+  (vars (c a b name) (n-a n-b text) (k skey) (ch1 ch2 ch3 chan))
+  (defstrand serv 3))
+
+;;; However, the server can be sure that the session key will not be
+;;; disclosed.
+
+(defskeleton yahalom
+  (vars (c a b name) (n-a n-b text) (k skey) (ch1 ch2 ch3 chan))
+  (defstrand serv 3 (k k))
+  (deflistener k))
