@@ -3,7 +3,7 @@
 ;; Fill in the missing message components and skeleton assumptions.
 ;; A and S share kas; B and S share kbs; S generates kab.
 
-(defprotocol yahalom basic
+(defprotocol prob7 basic
   (defrole initiator
     (vars (a b s name) (na nb text) (kas kbs kab skey))
     (trace
@@ -29,7 +29,7 @@
       )))
 
 ;; A's point of view
-(defskeleton yahalom
+(defskeleton prob7
   (vars (a b s name) (na text) (kas kbs kab skey))
   (defstrand initiator 3 (a a) (b b) (s s) (na na)
              (kas kas) (kbs kbs) (kab kab))
@@ -37,16 +37,15 @@
   (non-orig kas kbs))
 
 ;; B's point of view
-(defskeleton yahalom
+(defskeleton prob7
   (vars (a b s name) (na nb text) (kbs kab skey))
   (defstrand responder 3 (a a) (b b) (s s) (na na) (nb nb) (kbs kbs))
   (uniq-orig nb)
   (non-orig kbs))
 
 ;; S's point of view
-(defskeleton yahalom
-  (vars (a b s name) (na nb text) (kas kbs kab skey))
-  (defstrand server 2 (a a) (b b) (s s) (na na) (nb nb)
-             (kas kas) (kbs kbs) (kab kab))
+(defskeleton prob7
+  (vars ;; TODO 4: Define the variables required for the below defstrand)
+  (defstrand server 2 (a a) (b b) (s s) (na na) (nb nb) (kas kas) (kbs kbs) (kab kab))
   ;; TODO 4: State that kab originates uniquely at S.
   (non-orig kas kbs))

@@ -3,20 +3,18 @@
 ;; Fill in the missing protocol steps and skeleton details.
 ;; Long-term keys: kas is shared by A and S; kbs is shared by B and S.
 
-(defprotocol otway_rees basic
+(defprotocol prob6 basic
   (defrole initiator
     (vars (a b s name) (m na text) (kas kab skey))
     (trace
       (send m a b (enc na m a b kas))
-      ;; TODO 1: Receive the server's response containing M and the
-      ;;         ticket encrypted for A.
+      ;; TODO 1: Receive the server's response containing M and the ticket encrypted for A.
       ))
   (defrole responder
     (vars (a b s name) (m na nb text) (kas kbs kab skey))
     (trace
       (recv m a b (enc na m a b kas))
-      ;; TODO 2: Forward both encrypted nonce records to the server,
-      ;;         together with M, A, and B.
+      ;; TODO 2: Forward both encrypted nonce records to the server, together with M, A, and B.
       (recv m (enc na kab kas) (enc nb kab kbs))
       (send m (enc na kab kas))))
   (defrole server
@@ -27,24 +25,22 @@
       )))
 
 ;; Initiator point of view
-(defskeleton otway_rees
+(defskeleton prob6
   (vars (a b s name) (m na text) (kas kab skey))
   (defstrand initiator 2 (a a) (b b) (s s) (m m) (na na) (kas kas))
   (uniq-orig m na)
   (non-orig kas))
 
 ;; Responder point of view
-(defskeleton otway_rees
+(defskeleton prob6
   (vars (a b s name) (m na nb text) (kas kbs kab skey))
-  (defstrand responder 4 (a a) (b b) (s s) (m m) (na na) (nb nb)
-             (kas kas) (kbs kbs))
+  (defstrand responder 4 (a a) (b b) (s s) (m m) (na na) (nb nb) (kas kas) (kbs kbs))
   (uniq-orig nb)
   (non-orig kbs))
 
 ;; Server point of view
-(defskeleton otway_rees
+(defskeleton prob6
   (vars (a b s name) (m na nb text) (kas kbs kab skey))
-  (defstrand server 2 (a a) (b b) (s s) (m m) (na na) (nb nb)
-             (kas kas) (kbs kbs) (kab kab))
+  (defstrand server 2 (a a) (b b) ;; TODO 4: add additional bound terms as needed (nb nb) (kas kas) (kbs kbs) (kab kab))
   (uniq-orig kab)
   (non-orig kas kbs))

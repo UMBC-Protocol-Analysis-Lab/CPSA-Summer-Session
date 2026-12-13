@@ -3,7 +3,7 @@
 ;; One-way authentication using long-term symmetric keys and a server.
 ;; A shares kas with S; B shares kbs with S.
 
-(defprotocol woo_lam_pi basic
+(defprotocol prob9 basic
   (defrole initiator
     (vars (a b name) (nb text) (kas skey))
     (trace
@@ -30,15 +30,15 @@
       )))
 
 ;; A's point of view
-(defskeleton woo_lam_pi
-  (vars (a b name) (nb text) (kas skey))
-  (defstrand initiator 3 (a a) (b b) (nb nb) (kas kas))
+(defskeleton prob9
+  (vars (a b s name) (na nb text) (kas kbs skey))
+  ;; TODO 6: Define initiator strand with appropriate binding of terms
+  ;;            Note that not all given variable terms may be used
   (non-orig kas))
 
 ;; B's point of view
-(defskeleton woo_lam_pi
-  (vars (a b s name) (nb text) (kas kbs skey))
-  (defstrand responder 5 (a a) (b b) (s s) (nb nb)
-             (kas kas) (kbs kbs))
+(defskeleton prob9
+  (vars ; TODO 7: Define the variables required for binding
+  ; TODO 8: Define responder strand with appropriate binding of terms
   (uniq-orig nb)
   (non-orig kas kbs))

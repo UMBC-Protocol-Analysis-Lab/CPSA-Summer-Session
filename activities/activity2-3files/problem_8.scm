@@ -3,7 +3,7 @@
 ;; This protocol distributes a session key using timestamps.
 ;; Model timestamps as text; this exercise does not model clock arithmetic.
 
-(defprotocol wide_mouthed_frog basic
+(defprotocol prob8 basic
   (defrole initiator
     (vars (a b s name) (ta text) (kas kab skey))
     (trace
@@ -23,7 +23,7 @@
       )))
 
 ;; A creates the session key.
-(defskeleton wide_mouthed_frog
+(defskeleton prob8
   (vars (a b s name) (ta text) (kas kab skey))
   (defstrand initiator 1 (a a) (b b) (s s) (ta ta)
              (kas kas) (kab kab))
@@ -31,7 +31,7 @@
   (non-orig kas))
 
 ;; The server forwards the key.
-(defskeleton wide_mouthed_frog
+(defskeleton prob8
   (vars (a b s name) (ta ts text) (kas kbs kab skey))
   (defstrand server 2 (a a) (b b) (s s) (ta ta) (ts ts)
              (kas kas) (kbs kbs) (kab kab))
@@ -39,7 +39,7 @@
   (non-orig kas kbs))
 
 ;; B's point of view
-(defskeleton wide_mouthed_frog
+(defskeleton prob8
   (vars (a b s name) (ts text) (kbs kab skey))
   (defstrand responder 1 (a a) (b b) (s s) (ts ts) (kbs kbs))
   (non-orig kbs))
