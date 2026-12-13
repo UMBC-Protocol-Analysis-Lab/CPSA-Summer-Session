@@ -21,3 +21,14 @@ In a shell, run the following
 chmod +x install-cpsa.sh
 ./install-cpsa.sh
 ```
+
+If you get an error that looks something like
+```
+/usr/bin/env: ‘bash\r’: No such file or directory 
+/usr/bin/env: use -[v]S to pass options in shebang lines
+```
+
+Run the following and then go back and run the script again:
+```
+sed -i 's/\r$//' install-cpsa.md
+```
