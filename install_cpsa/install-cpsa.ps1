@@ -1,6 +1,6 @@
 # Installs Chocolatey (if needed), GHC, cabal, and CPSA 4 on Windows.
 # Run from an elevated (Administrator) PowerShell:
-Set-ExecutionPolicy Bypass -Scope Process -Force; .\install-cpsa.ps1
+# Set-ExecutionPolicy Bypass -Scope Process -Force; .\install-cpsa.ps1
 $ErrorActionPreference = 'Stop'
 
 function Write-Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
@@ -39,7 +39,7 @@ Update-SessionPath
 
 # --- 2. GHC + cabal ---------------------------------------------------------
 Write-Step "Installing GHC and cabal via Chocolatey"
-choco install ghc cabal -y --no-progress
+choco install ghc cabal -y --no-progress --force
 if ($LASTEXITCODE -notin 0, 1641, 3010) { throw "Chocolatey install failed ($LASTEXITCODE)" }
 Update-SessionPath
 
