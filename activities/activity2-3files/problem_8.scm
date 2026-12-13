@@ -1,45 +1,34 @@
-(herald "Problem 8")
-
-;; This protocol distributes a session key using timestamps.
-;; Model timestamps as text; this exercise does not model clock arithmetic.
+(herald "Problem 8" (bound 10))
 
 (defprotocol prob8 basic
-  (defrole initiator
-    (vars (a b s name) (ta text) (kas kab skey))
-    (trace
-      ;; TODO 1: Send A and the encrypted record containing ta, B, and kab.
-      ))
-  (defrole server
-    (vars (a b s name) (ta ts text) (kas kbs kab skey))
-    (trace
-      (recv a (enc ta b kab kas))
-      ;; TODO 2: Forward a record encrypted for B. It must contain the
-      ;;         server timestamp, A, and the session key.
-      ))
-  (defrole responder
-    (vars (a b s name) (ts text) (kbs kab skey))
-    (trace
-      ;; TODO 3: Receive the server's encrypted record for B.
-      )))
+  (defrole init
+    (vars (a b c name) (n-a n-b text) (k skey))
+    (trace (send (cat a n-a))
+	   (recv (enc b k n-a n-b (ltk a c)))
+	   (send (enc n-b k))))
+  (defrole resp
+    (vars (b a c name) (n-a n-b text) (k skey))
+    (trace (recv (cat a n-a))
+	   ;;TODO: fill in this message
+	   (recv (enc a k (ltk b c)))
+	   (recv (enc n-b k))))
+  (defrole serv
+    (vars (c a b name) (n-a n-b text) (k skey))
+    (trace (recv (cat b (enc a n-a n-b (ltk b c))))
+	   (send (enc b k n-a n-b (ltk a c)))
+	   (send (enc a k (ltk b c))))
+    (uniq-orig k)))
 
-;; A creates the session key.
 (defskeleton prob8
-  (vars (a b s name) (ta text) (kas kab skey))
-  (defstrand initiator 1 (a a) (b b) (s s) (ta ta)
-             (kas kas) (kab kab))
-  (uniq-orig ta kab)
-  (non-orig kas))
+  (vars (a b c name) (n-b text))
+  (defstrand resp _ (a a) (b b) (c c) (n-b n-b)) ;;TODO: fill in strand depth, integer
+  (non-orig (ltk b c) (ltk a c))
+  (uniq-orig n-b))
 
-;; The server forwards the key.
+;;; Ensure encryption key remains secret.
 (defskeleton prob8
-  (vars (a b s name) (ta ts text) (kas kbs kab skey))
-  (defstrand server 2 (a a) (b b) (s s) (ta ta) (ts ts)
-             (kas kas) (kbs kbs) (kab kab))
-  (uniq-orig ts)
-  (non-orig kas kbs))
-
-;; B's point of view
-(defskeleton prob8
-  (vars (a b s name) (ts text) (kbs kab skey))
-  (defstrand responder 1 (a a) (b b) (s s) (ts ts) (kbs kbs))
-  (non-orig kbs))
+  (vars (a b c name) (n-b text) (k skey))
+  (defstrand resp _ (a a) (b b) (c c) (n-b n-b) (k k)) ;;TODO: fill in strand depth, integer
+  (deflistener k)
+  (non-orig (ltk b c) (ltk a c))
+  (uniq-orig n-b))
