@@ -1,4 +1,4 @@
-# CPSA Summer Workshops
+# CPSA Winter Workshops
 
 # Workshop expectations
 
@@ -19,7 +19,7 @@ For more information see the [weights](./administrative/weights.md) file.
 # Homework
 
 There will be 5 homeworks assigned during this series to facilitate learning how to write models in CPSA. 
-We recognize that this is a summer activity, and you probably don't want to do homework, but the best way to learn a new tool is practice, and we simply do not have time to code during synchronous meetings.
+We recognize that this is a winter activity, and you probably don't want to do homework, but the best way to learn a new tool is practice, and we simply do not have time to do as much coding as is required during synchronous meetings.
 
 Homework assignments will be posted in the [Homeworks](./homeworks) directory.
 
